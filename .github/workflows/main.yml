@@ -12,38 +12,47 @@ on:
         description: 'TightVNC RFB port (loopback only)'
         required: false
         default: '5900'
+        type: string
       web_port:
         description: 'websockify + noVNC local port'
         required: false
         default: '6080'
+        type: string
       audio_port:
         description: 'Audio HTTP relay local port'
         required: false
         default: '6082'
+        type: string
       vnc_password:
         description: 'Fallback VNC password (up to 8 ASCII chars; Secret VNC_PASSWORD preferred)'
         required: false
         default: 'Pass1234'
+        type: string
       enable_quick_tunnel:
         description: 'Start Cloudflare Quick Tunnels (trycloudflare.com)'
         required: false
         default: 'true'
+        type: string
       install_vbcable:
         description: 'Attempt VB-Cable install (best-effort)'
         required: false
         default: 'true'
+        type: string
       deep_purge:
         description: 'Remove heavy unused SDKs/runtimes from C:'
         required: false
         default: 'true'
+        type: string
       disable_telemetry:
         description: 'Disable Microsoft telemetry services, tasks, and registry keys'
         required: false
         default: 'true'
+        type: string
       allow_no_auth_fallback:
         description: 'Emergency only: disable VNC auth if direct RFB auth check fails'
         required: false
         default: 'false'
+        type: string
 
 concurrency:
   group: win25-vnc-${{ github.repository }}-${{ github.ref }}
@@ -71,16 +80,16 @@ env:
   DIAG_DIR: 'C:\vnc-diag'
   TIGHTVNC_ROOT: 'C:\Program Files\TightVNC'
   PY_DEFAULT: 'C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe'
-  RUN_MINUTES: ${{ github.event.inputs.run_minutes || '60' }}
-  VNC_PORT: ${{ github.event.inputs.vnc_port || '5900' }}
-  WEB_PORT: ${{ github.event.inputs.web_port || '6080' }}
-  AUDIO_PORT: ${{ github.event.inputs.audio_port || '6082' }}
-  VNC_PASS_RAW: ${{ secrets.VNC_PASSWORD || secrets.TIGHTVNC_PASSWORD || github.event.inputs.vnc_password || 'Pass1234' }}
-  ENABLE_TUNNEL: ${{ github.event.inputs.enable_quick_tunnel || 'true' }}
-  INSTALL_VBCABLE: ${{ github.event.inputs.install_vbcable || 'true' }}
-  DEEP_PURGE: ${{ github.event.inputs.deep_purge || 'true' }}
-  DISABLE_TELEMETRY: ${{ github.event.inputs.disable_telemetry || 'true' }}
-  ALLOW_NO_AUTH_FALLBACK: ${{ github.event.inputs.allow_no_auth_fallback || 'false' }}
+  RUN_MINUTES: "${{ inputs.run_minutes }}"
+  VNC_PORT: "${{ inputs.vnc_port }}"
+  WEB_PORT: "${{ inputs.web_port }}"
+  AUDIO_PORT: "${{ inputs.audio_port }}"
+  VNC_PASS_RAW: "${{ secrets.VNC_PASSWORD || secrets.TIGHTVNC_PASSWORD || inputs.vnc_password }}"
+  ENABLE_TUNNEL: "${{ inputs.enable_quick_tunnel }}"
+  INSTALL_VBCABLE: "${{ inputs.install_vbcable }}"
+  DEEP_PURGE: "${{ inputs.deep_purge }}"
+  DISABLE_TELEMETRY: "${{ inputs.disable_telemetry }}"
+  ALLOW_NO_AUTH_FALLBACK: "${{ inputs.allow_no_auth_fallback }}"
 
 jobs:
   desktop:
